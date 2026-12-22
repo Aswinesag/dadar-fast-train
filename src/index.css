@@ -198,3 +198,117 @@ body {
   color: #86efac;
   border-color: rgba(34, 197, 94, 0.4);
 }
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 17, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal-card {
+  background: var(--panel-bg);
+  border: 2px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-title {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--wr-amber);
+}
+
+.modal-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.coach-btn {
+  background: #11151c;
+  border: 2px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.coach-btn:hover {
+  border-color: var(--wr-amber);
+}
+
+.coach-btn.selected {
+  border-color: var(--wr-amber);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.coach-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: block;
+}
+
+.coach-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.primary-btn {
+  background: var(--wr-amber);
+  color: #0f1115;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #0f1218;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.stat-val {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.stat-lbl {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}

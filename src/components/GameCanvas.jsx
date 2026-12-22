@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { CANVAS_W, CANVAS_H } from '../game/constants';
 import { createInitialState, updateGame, renderGame } from '../game/engine';
-import { unlockAudio } from '../game/audio';
+import { unlockAudio } from '../game/sound';
 
-export default function GameCanvas({ onHudUpdate }) {
+export default function GameCanvas({ difficulty, runId, active, onHudUpdate, onGameEnd }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -11,7 +11,9 @@ export default function GameCanvas({ onHudUpdate }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    let state = createInitialState();
+    const state = createInitialState(difficulty);
+    let endedNotified = false;
+
     const input = {
       keys: { up: false, down: false, left: false, right: false },
       toggleBagPressed: false,
@@ -19,23 +21,18 @@ export default function GameCanvas({ onHudUpdate }) {
     };
 
     const handleKeyDown = (e) => {
-        const handleKeyDown = (e) => {
-            unlockAudio();
-            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-                e.preventDefault();
-            }
+      if (!active) return;
+      unlockAudio();
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+        e.preventDefault();
       }
       if (e.code === 'KeyW' || e.code === 'ArrowUp') input.keys.up = true;
       if (e.code === 'KeyS' || e.code === 'ArrowDown') input.keys.down = true;
       if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.keys.left = true;
       if (e.code === 'KeyD' || e.code === 'ArrowRight') input.keys.right = true;
-
       if (e.code === 'Space' && !e.repeat) input.toggleBagPressed = true;
       if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) {
         input.dashPressed = true;
-      }
-      if (e.code === 'KeyR' && state.phase === 'ENDED') {
-        state = createInitialState();
       }
     };
 
@@ -57,15 +54,28 @@ export default function GameCanvas({ onHudUpdate }) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      updateGame(state, input, dt);
+      if (active) {
+        updateGame(state, input, dt);
+      }
       renderGame(ctx, state);
 
-      // Sync HUD to React at ~15Hz so React never slows down the 60FPS canvas
+      if (state.phase === 'ENDED' && !endedNotified) {
+        endedNotified = true;
+        if (onGameEnd) {
+          onGameEnd({
+            result: state.result,
+            difficulty: state.difficulty,
+            stamina: Math.round(state.player.stamina),
+            ...state.stats,
+          });
+        }
+      }
+
       hudSyncAccum += dt;
       if (hudSyncAccum >= 0.066 && onHudUpdate) {
         hudSyncAccum = 0;
         onHudUpdate({
-          phase: state.phase,
+          phase: active ? state.phase : 'READY',
           timeLeft: Math.max(0, state.phaseTimer),
           stamina: state.player.stamina,
           bagInFront: state.player.bagInFront,
@@ -82,7 +92,7 @@ export default function GameCanvas({ onHudUpdate }) {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
     };
-  }, [onHudUpdate]);
+  }, [difficulty, runId, active, onHudUpdate, onGameEnd]);
 
   return (
     <canvas

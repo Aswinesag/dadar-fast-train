@@ -29,3 +29,24 @@ export const STAMINA_REGEN = 12; // per second
 export const APPROACH_DURATION = 3.2;
 export const BOARDING_DURATION = 20.0;
 export const DEPART_DURATION = 3.0;
+
+export const DIFFICULTIES = {
+    FIRST_CLASS: {
+        id: 'FIRST_CLASS',
+        label: 'First Class',
+        badge: 'FC • 23s STOP',
+        stopWindow: 23.0,
+        exitSpawnInterval: 0.32,
+        boardSpawnInterval: 0.58,
+        scoreMultiplier: 1.0,
+    },
+    GENERAL: {
+        id: 'GENERAL',
+        label: 'General (Virar Fast)',
+        badge: 'GEN • 18s STOP',
+        stopWindow: 18.0,
+        exitSpawnInterval: 0.19,
+        boardSpawnInterval: 0.36,
+        scoreMultiplier: 1.5,
+    },
+};
