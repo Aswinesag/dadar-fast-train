@@ -128,3 +128,19 @@ export function playWin(isFourthSeat) {
     osc.stop(start + 0.26);
   });
 }
+
+export function playCrowdBump(heavy = false) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(heavy ? 110 : 150, now);
+  osc.frequency.exponentialRampToValueAtTime(45, now + 0.09);
+  gain.gain.setValueAtTime(heavy ? 0.11 : 0.06, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.11);
+}
