@@ -62,28 +62,53 @@ dadar-fast-train/
         ├── constants.js       # Canvas geometry, door offsets, hitbox radii & difficulty presets
         ├── engine.js          # Train state machine, crowd AI, collisions, screen shake & canvas renderer
         └── sound.js           # Procedural Web Audio API sound effects
+```
 
-### Local Setup
+---
+
+## Local Setup
 
 ### Prerequisites
 - Node.js 18+ and npm
 
 ### 1. Clone the repository
 ```bash
-git clone (https://github.com/Aswinesag/dadar-fast-train.git)
+git clone https://github.com/Aswinesag/dadar-fast-train.git
 cd dadar-fast-train
+```
 
 ### 2. Install dependencies
 ```bash
 npm install
+```
 
 ### 3. Run the development server
 ```bash
 npm run dev
-
-Open the local URL printed by Vite (typically http://localhost:5173).
+```
+Open the local URL printed by Vite (typically `http://localhost:5173`).
 
 ### 4. Production build & local preview
 ```bash
 npm run build
 npm run preview
+```
+
+---
+
+## Deployment (Vercel)
+
+This project uses standard Vite build defaults (`npm run build` outputting to `dist/`) and deploys to Vercel with zero extra configuration:
+
+- **Via GitHub:** Import `Aswinesag/dadar-fast-train` at [vercel.com/new](https://vercel.com/new), confirm the **Vite** framework preset, and deploy.
+- **Via Vercel CLI:**
+  ```bash
+  npm i -g vercel
+  vercel --prod
+  ```
+
+---
+
+## License
+
+MIT
