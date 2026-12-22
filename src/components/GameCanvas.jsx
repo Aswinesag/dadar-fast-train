@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { CANVAS_W, CANVAS_H } from '../game/constants';
 import { createInitialState, updateGame, renderGame } from '../game/engine';
+import { unlockAudio } from '../game/audio';
 
 export default function GameCanvas({ onHudUpdate }) {
   const canvasRef = useRef(null);
@@ -18,8 +19,11 @@ export default function GameCanvas({ onHudUpdate }) {
     };
 
     const handleKeyDown = (e) => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-        e.preventDefault();
+        const handleKeyDown = (e) => {
+            unlockAudio();
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
       }
       if (e.code === 'KeyW' || e.code === 'ArrowUp') input.keys.up = true;
       if (e.code === 'KeyS' || e.code === 'ArrowDown') input.keys.down = true;
