@@ -1,122 +1,64 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import GameCanvas from './components/GameCanvas';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [hud, setHud] = useState({
+    phase: 'WAITING',
+    timeLeft: 20.0,
+    stamina: 100,
+    bagInFront: false,
+  });
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="app-shell">
+      <header className="hud-board">
+        <div className="indicator-title">
+          <span className="train-badge">6:14 PM VIRAR FAST (12 CAR)</span>
+          <span className="platform-sub">Dadar • Platform 1 • Peak Rush</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+
+        <div className="timer-block">
+          <div className="timer-label">{hud.phase}</div>
+          <div className={`timer-value ${hud.timeLeft <= 5 ? 'urgent' : ''}`}>
+            {hud.timeLeft.toFixed(1)}s
+          </div>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <div className="stamina-block">
+          <div className="stamina-header">
+            <span>Stamina</span>
+            <span>{Math.round(hud.stamina)}%</span>
+          </div>
+          <div className="stamina-track">
+            <div
+              className={`stamina-fill ${hud.stamina < 30 ? 'low' : ''}`}
+              style={{ width: `${hud.stamina}%` }}
+            />
+          </div>
+        </div>
+      </header>
+
+      <section className="canvas-stage">
+        <GameCanvas onHudUpdate={setHud} />
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <footer className="controls-bar">
+        <div className="control-group">
+          <span>
+            <span className="keycap">WASD</span>Move
+          </span>
+          <span>
+            <span className="keycap">SPACE</span>Flip Backpack
+          </span>
+          <span>
+            <span className="keycap">SHIFT</span>Micro-Dash
+          </span>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div className={`bag-pill ${hud.bagInFront ? 'front' : 'back'}`}>
+          {hud.bagInFront ? 'BAG: FRONT (SLIM HITBOX)' : 'BAG: BACK (SNAG RISK)'}
+        </div>
+      </footer>
+    </main>
+  );
 }
-
-export default App
