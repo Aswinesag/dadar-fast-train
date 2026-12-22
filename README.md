@@ -96,19 +96,6 @@ npm run preview
 
 ---
 
-## Deployment (Vercel)
-
-This project uses standard Vite build defaults (`npm run build` outputting to `dist/`) and deploys to Vercel with zero extra configuration:
-
-- **Via GitHub:** Import `Aswinesag/dadar-fast-train` at [vercel.com/new](https://vercel.com/new), confirm the **Vite** framework preset, and deploy.
-- **Via Vercel CLI:**
-  ```bash
-  npm i -g vercel
-  vercel --prod
-  ```
-
----
-
 ## License
 
 MIT
