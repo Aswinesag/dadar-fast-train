@@ -63,7 +63,7 @@ dadar-fast-train/
         ├── engine.js          # Train state machine, crowd AI, collisions, screen shake & canvas renderer
         └── sound.js           # Procedural Web Audio API sound effects
 
-## Local Setup
+### Local Setup
 
 ### Prerequisites
 - Node.js 18+ and npm
